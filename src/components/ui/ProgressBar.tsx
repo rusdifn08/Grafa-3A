@@ -11,13 +11,13 @@ export function ProgressBar({
   value,
   max = 100,
   label = 'Progres',
-  barClassName = 'bg-[#2563EB]',
+  barClassName = 'bg-[#1D4ED8]',
   trackClassName = 'bg-[#E7E5E4]',
-  heightClassName = 'h-2',
+  heightClassName = 'h-1.5',
 }: ProgressBarProps) {
   const safeMax = max <= 0 ? 100 : max;
   const clamped = Math.max(0, Math.min(safeMax, value));
-  const percent = (clamped / safeMax) * 100;
+  const ratio = clamped / safeMax;
 
   return (
     <div
@@ -29,8 +29,8 @@ export function ProgressBar({
       aria-valuemax={safeMax}
     >
       <div
-        className={`h-full rounded-full transition-all duration-500 ease-out ${barClassName}`}
-        style={{ width: `${percent}%` }}
+        className={`h-full w-full origin-left rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${barClassName}`}
+        style={{ transform: `scaleX(${ratio})` }}
       />
     </div>
   );

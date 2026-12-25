@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { CheckCircle2, Info, X } from 'lucide-react';
+import { Check, Info, X } from 'lucide-react';
 
 export interface ToastMessage {
   id: number;
@@ -26,24 +26,24 @@ export function Toast({ toast, onDismiss, durationMs = 3200 }: ToastProps) {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-5 z-50 flex justify-center px-4 pointer-events-none"
+      className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-4"
       role="status"
       aria-live="polite"
     >
-      <div className="pointer-events-auto flex max-w-md items-center gap-2.5 rounded-xl border border-[#1C1917]/10 bg-[#1C1917] px-4 py-3 text-sm font-medium text-white shadow-lg animate-fade-slide-in">
+      <div className="animate-fade-slide-in pointer-events-auto flex max-w-md items-center gap-3 rounded-lg border border-white/10 bg-[#1C1917] px-4 py-3 text-sm font-medium text-[#F8F6F1] shadow-[0_8px_24px_rgba(28,25,23,0.18)]">
         {isSuccess ? (
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34D399]" />
+          <Check className="h-4 w-4 shrink-0 text-[#F8F6F1]/80" strokeWidth={1.5} />
         ) : (
-          <Info className="h-4 w-4 shrink-0 text-[#60A5FA]" />
+          <Info className="h-4 w-4 shrink-0 text-[#F8F6F1]/80" strokeWidth={1.5} />
         )}
         <span className="leading-snug">{toast.text}</span>
         <button
           type="button"
           onClick={onDismiss}
           aria-label="Tutup notifikasi"
-          className="ml-1 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-white/70 transition hover:bg-white/10 hover:text-white"
+          className="ml-1 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded text-[#F8F6F1]/70 transition-colors hover:bg-white/10 hover:text-[#F8F6F1]"
         >
-          <X className="h-3.5 w-3.5" />
+          <X className="h-4 w-4" strokeWidth={1.5} />
         </button>
       </div>
     </div>

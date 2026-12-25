@@ -1,13 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  CheckCircle2,
-  GraduationCap,
-  Lock,
-  School,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, GraduationCap, Lock, School } from 'lucide-react';
 import { validateLeadInput, type LeadValidationErrors } from '../domain/leadValidator';
 import type { EducationLevel } from '../types/quiz';
 import { Button } from './ui/Button';
@@ -73,40 +65,41 @@ export function LeadGateView({
   };
 
   return (
-    <section className="animate-fade-slide-in py-1 sm:py-5">
-      <div className="rounded-3xl border border-[#E7E5E4] bg-white p-6 shadow-[0_2px_12px_rgba(28,25,23,0.04)] sm:p-8">
-        <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1 text-xs font-semibold text-[#047857]">
-          <CheckCircle2 className="h-3.5 w-3.5" />
-          <span>8/8 Soal Selesai</span>
+    <section className="animate-fade-slide-in">
+      <div className="rounded-2xl border border-[#1C1917]/10 bg-white p-6 shadow-[0_2px_12px_rgba(28,25,23,0.04)]">
+        <div className="flex items-center gap-2 font-mono text-xs tabular-nums text-[#57534E]">
+          <span className="h-2 w-2 rounded-full bg-[#047857]" aria-hidden="true" />
+          <span>08 / 08 soal selesai</span>
         </div>
 
-        <h2 className="text-2xl leading-tight font-extrabold text-[#1C1917]">
-          Hasil gaya belajarmu sudah siap dihitung
+        <h2 className="font-display mt-3 text-[26px] leading-[1.2] text-[#1C1917] sm:text-[30px]">
+          Hasil gaya belajarmu siap ditampilkan
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#57534E] sm:text-[15px]">
-          Isi nama panggilan dan email di bawah untuk menampilkan profil lengkap, persentase
-          kecenderungan V-A-K, serta tips belajar yang sesuai.
+        <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+          Masukkan nama dan email untuk membuka profil lengkap, komposisi skor V-A-K, serta rencana
+          belajar mingguan.
         </p>
 
-        <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-          {/* Jenjang Pendidikan (Opsional) */}
+        <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+          {/* Jenjang saat ini (opsional) */}
           <div>
-            <p className="mb-1.5 text-sm font-semibold text-[#1C1917]">
-              Jenjang Saat Ini <span className="text-xs font-normal text-[#78716C]">(opsional)</span>
+            <p className="mb-2 text-sm font-medium text-[#1C1917]">
+              Jenjang saat ini <span className="font-normal text-[#78716C]">(opsional)</span>
             </p>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
                 aria-pressed={educationLevel === 'sma'}
                 onClick={() => toggleLevel('sma')}
                 className={[
-                  'flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold transition-all',
+                  'flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium',
+                  'transition-[background-color,border-color,color] duration-150',
                   educationLevel === 'sma'
-                    ? 'border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8] shadow-[0_0_0_1px_#2563EB]'
-                    : 'border-[#E7E5E4] bg-[#FAF9F6] text-[#57534E] hover:border-[#BFDBFE] hover:text-[#1C1917]',
+                    ? 'border-[#1D4ED8] bg-[#F2F6FC] text-[#1D4ED8]'
+                    : 'border-[#1C1917]/10 bg-[#F8F6F1] text-[#57534E] hover:border-[#1C1917]/25 hover:text-[#1C1917]',
                 ].join(' ')}
               >
-                <School className="h-4 w-4" />
+                <School className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                 <span>Siswa SMA</span>
               </button>
               <button
@@ -114,21 +107,22 @@ export function LeadGateView({
                 aria-pressed={educationLevel === 'mahasiswa'}
                 onClick={() => toggleLevel('mahasiswa')}
                 className={[
-                  'flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold transition-all',
+                  'flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium',
+                  'transition-[background-color,border-color,color] duration-150',
                   educationLevel === 'mahasiswa'
-                    ? 'border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8] shadow-[0_0_0_1px_#2563EB]'
-                    : 'border-[#E7E5E4] bg-[#FAF9F6] text-[#57534E] hover:border-[#BFDBFE] hover:text-[#1C1917]',
+                    ? 'border-[#1D4ED8] bg-[#F2F6FC] text-[#1D4ED8]'
+                    : 'border-[#1C1917]/10 bg-[#F8F6F1] text-[#57534E] hover:border-[#1C1917]/25 hover:text-[#1C1917]',
                 ].join(' ')}
               >
-                <GraduationCap className="h-4 w-4" />
+                <GraduationCap className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                 <span>Mahasiswa</span>
               </button>
             </div>
           </div>
 
           <div>
-            <label htmlFor="lead-name" className="mb-1.5 block text-sm font-semibold text-[#1C1917]">
-              Nama Lengkap
+            <label htmlFor="lead-name" className="mb-2 block text-sm font-medium text-[#1C1917]">
+              Nama lengkap
             </label>
             <div className="relative">
               <input
@@ -142,39 +136,37 @@ export function LeadGateView({
                   setName(e.target.value);
                   if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                 }}
-                placeholder="Contoh: Rusdi Fadli"
+                placeholder="Rusdi Fadli"
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'lead-name-error' : undefined}
                 className={[
-                  'min-h-[48px] w-full rounded-xl border bg-[#FAF9F6] pr-10 pl-4 text-sm text-[#1C1917] placeholder:text-[#A8A29E] transition',
-                  'focus:bg-white focus:outline-none focus:ring-2',
+                  'min-h-12 w-full rounded-lg border bg-[#F8F6F1] pr-10 pl-4 text-sm text-[#1C1917] placeholder:text-[#78716C]/70',
+                  'transition-[background-color,border-color] duration-150 focus:bg-white focus:outline-none focus:ring-2',
                   errors.name
-                    ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20'
+                    ? 'border-[#B91C1C] focus:border-[#B91C1C] focus:ring-[#B91C1C]/20'
                     : nameLooksValid
-                      ? 'border-[#059669] focus:border-[#059669] focus:ring-[#059669]/20'
-                      : 'border-[#E7E5E4] focus:border-[#2563EB] focus:ring-[#2563EB]/20',
+                      ? 'border-[#047857] focus:border-[#047857] focus:ring-[#047857]/20'
+                      : 'border-[#1C1917]/12 focus:border-[#1D4ED8] focus:ring-[#1D4ED8]/20',
                 ].join(' ')}
               />
               {nameLooksValid && (
                 <Check
-                  className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#059669]"
+                  className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#047857]"
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
               )}
             </div>
             {errors.name && (
-              <p id="lead-name-error" className="mt-1.5 text-xs font-medium text-[#B91C1C]">
-                {errors.name}
+              <p id="lead-name-error" className="mt-1 text-xs font-medium text-[#B91C1C]">
+                {errors.name.replace(/\.$/, '')}
               </p>
             )}
           </div>
 
           <div>
-            <label
-              htmlFor="lead-email"
-              className="mb-1.5 block text-sm font-semibold text-[#1C1917]"
-            >
-              Email Aktif
+            <label htmlFor="lead-email" className="mb-2 block text-sm font-medium text-[#1C1917]">
+              Email aktif
             </label>
             <div className="relative">
               <input
@@ -193,49 +185,47 @@ export function LeadGateView({
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'lead-email-error' : undefined}
                 className={[
-                  'min-h-[48px] w-full rounded-xl border bg-[#FAF9F6] pr-10 pl-4 text-sm text-[#1C1917] placeholder:text-[#A8A29E] transition',
-                  'focus:bg-white focus:outline-none focus:ring-2',
+                  'min-h-12 w-full rounded-lg border bg-[#F8F6F1] pr-10 pl-4 text-sm text-[#1C1917] placeholder:text-[#78716C]/70',
+                  'transition-[background-color,border-color] duration-150 focus:bg-white focus:outline-none focus:ring-2',
                   errors.email
-                    ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20'
+                    ? 'border-[#B91C1C] focus:border-[#B91C1C] focus:ring-[#B91C1C]/20'
                     : emailLooksValid
-                      ? 'border-[#059669] focus:border-[#059669] focus:ring-[#059669]/20'
-                      : 'border-[#E7E5E4] focus:border-[#2563EB] focus:ring-[#2563EB]/20',
+                      ? 'border-[#047857] focus:border-[#047857] focus:ring-[#047857]/20'
+                      : 'border-[#1C1917]/12 focus:border-[#1D4ED8] focus:ring-[#1D4ED8]/20',
                 ].join(' ')}
               />
               {emailLooksValid && (
                 <Check
-                  className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#059669]"
+                  className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#047857]"
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
               )}
             </div>
             {errors.email && (
-              <p id="lead-email-error" className="mt-1.5 text-xs font-medium text-[#B91C1C]">
-                {errors.email}
+              <p id="lead-email-error" className="mt-1 text-xs font-medium text-[#B91C1C]">
+                {errors.email.replace(/\.$/, '')}
               </p>
             )}
           </div>
 
-          <div className="pt-2">
+          <div className="pt-1">
             <Button type="submit" size="lg" fullWidth disabled={isSubmitting}>
-              <span>{isSubmitting ? 'Menyiapkan Hasil...' : 'Buka Hasil Saya'}</span>
-              <ArrowRight className="h-4 w-4" />
+              <span>{isSubmitting ? 'Menyiapkan hasil' : 'Buka hasil saya'}</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </Button>
           </div>
         </form>
 
-        <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3 text-xs leading-relaxed text-[#57534E]">
-          <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#57534E]" />
-          <p>
-            Simulasi demo: data hanya dipakai untuk menampilkan hasil di perangkat ini dan tidak
-            disimpan ke server.
-          </p>
+        <div className="mt-5 flex items-start gap-2 rounded-xl bg-[#F3F0E9] p-3 text-xs leading-relaxed text-[#57534E]">
+          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#57534E]" strokeWidth={1.5} />
+          <p>Simulasi demo: data hanya dipakai di perangkat ini dan tidak dikirim ke server</p>
         </div>
 
         <div className="mt-4 flex justify-center">
           <Button variant="ghost" onClick={onBack} disabled={isSubmitting}>
-            <ArrowLeft className="h-4 w-4" />
-            <span>Kembali ke Soal 8</span>
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+            <span>Kembali ke soal 8</span>
           </Button>
         </div>
       </div>

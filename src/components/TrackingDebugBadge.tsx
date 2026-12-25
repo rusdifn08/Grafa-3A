@@ -1,14 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  Activity,
-  CheckCircle2,
-  ChevronDown,
-  Circle,
-  Copy,
-  Sparkles,
-  Trash2,
-  X,
-} from 'lucide-react';
+import { Activity, Check, ChevronDown, Circle, Copy, Trash2, X } from 'lucide-react';
 import {
   clearTrackingLogs,
   FUNNEL_MILESTONES,
@@ -56,63 +47,63 @@ export function TrackingDebugBadge() {
   };
 
   return (
-    <div className="fixed right-3 bottom-3 z-40 flex flex-col items-end gap-2">
+    <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2">
       {isOpen && (
-        <div className="w-[calc(100vw-24px)] max-w-sm overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white shadow-xl">
-          <div className="flex items-center justify-between border-b border-[#E7E5E4] bg-[#1C1917] px-3.5 py-2.5 text-white">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
-              <Activity className="h-3.5 w-3.5 text-[#34D399]" />
-              Tracking Debug (?debug=1)
+        <div className="w-[calc(100vw-32px)] max-w-sm overflow-hidden rounded-xl border border-[#1C1917]/12 bg-white shadow-[0_12px_32px_rgba(28,25,23,0.14)]">
+          <div className="flex items-center justify-between border-b border-white/10 bg-[#1C1917] px-4 py-3 text-[#F8F6F1]">
+            <span className="inline-flex items-center gap-2 font-mono text-xs font-medium">
+              <Activity className="h-4 w-4 text-[#F8F6F1]/80" strokeWidth={1.5} />
+              Debug tracking
             </span>
             <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={handleCopyJson}
                 title="Salin log JSON"
-                className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-[10px] font-semibold text-white/80 hover:bg-white/10 hover:text-white"
+                className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md px-2 font-mono text-xs text-[#F8F6F1]/80 transition-colors hover:bg-white/10 hover:text-[#F8F6F1]"
               >
-                <Copy className="h-3 w-3" />
+                <Copy className="h-4 w-4" strokeWidth={1.5} />
                 <span>{copied ? 'Disalin' : 'JSON'}</span>
               </button>
               <button
                 type="button"
                 onClick={clearTrackingLogs}
                 title="Bersihkan log event"
-                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-white/70 hover:bg-white/10 hover:text-white"
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-[#F8F6F1]/80 transition-colors hover:bg-white/10 hover:text-[#F8F6F1]"
               >
-                <Trash2 className="h-3.5 w-3.5" />
+                <Trash2 className="h-4 w-4" strokeWidth={1.5} />
               </button>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
                 title="Tutup panel debug"
-                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-white/70 hover:bg-white/10 hover:text-white"
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-[#F8F6F1]/80 transition-colors hover:bg-white/10 hover:text-[#F8F6F1]"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
           </div>
 
-          <div className="max-h-80 overflow-y-auto p-3.5 text-xs">
-            {/* Funnel Milestone Checklist */}
-            <div className="mb-3">
-              <p className="mb-1.5 font-semibold text-[#1C1917]">Checklist Funnel Utama</p>
-              <div className="grid grid-cols-2 gap-1.5">
+          <div className="max-h-80 space-y-4 overflow-y-auto p-4 text-xs">
+            {/* Funnel checklist */}
+            <div>
+              <p className="mb-2 font-medium text-[#1C1917]">Checklist funnel utama</p>
+              <div className="grid grid-cols-2 gap-2">
                 {FUNNEL_MILESTONES.map((milestone) => {
                   const done = firedEventNames.has(milestone);
                   return (
                     <div
                       key={milestone}
-                      className={`flex items-center gap-1.5 rounded-lg border px-2 py-1.5 font-mono text-[10px] font-semibold ${
+                      className={`flex items-center gap-2 rounded-lg border px-2 py-2 font-mono text-[11px] ${
                         done
-                          ? 'border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]'
-                          : 'border-[#E7E5E4] bg-[#FAF9F6] text-[#78716C]'
+                          ? 'border-[#047857]/25 bg-[#F0F9F5] text-[#047857]'
+                          : 'border-[#1C1917]/10 bg-[#F8F6F1] text-[#78716C]'
                       }`}
                     >
                       {done ? (
-                        <CheckCircle2 className="h-3 w-3 shrink-0" />
+                        <Check className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                       ) : (
-                        <Circle className="h-3 w-3 shrink-0" />
+                        <Circle className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                       )}
                       <span className="truncate">{milestone}</span>
                     </div>
@@ -121,66 +112,52 @@ export function TrackingDebugBadge() {
               </div>
             </div>
 
-            {/* UTM Storage */}
-            <div className="mb-3">
-              <p className="mb-1.5 font-semibold text-[#1C1917]">UTM Tertangkap (sessionStorage)</p>
+            {/* UTM storage */}
+            <div>
+              <p className="mb-2 font-medium text-[#1C1917]">UTM tersimpan (sessionStorage)</p>
               {utmEntries.length > 0 ? (
-                <div className="space-y-1 rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-2.5 font-mono text-[11px] text-[#57534E]">
+                <div className="space-y-1 rounded-lg bg-[#F3F0E9] p-3 font-mono text-[11px] text-[#57534E]">
                   {utmEntries.map(([key, value]) => (
                     <div key={key} className="break-all">
-                      <span className="font-semibold text-[#1C1917]">{key}:</span> {value}
+                      <span className="font-medium text-[#1C1917]">{key}:</span> {value}
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="space-y-2 rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-2.5 text-[#57534E]">
-                  <p>Belum ada parameter UTM pada sesi ini.</p>
+                <div className="space-y-2 rounded-lg bg-[#F3F0E9] p-3 text-[#57534E]">
+                  <p>Belum ada parameter UTM pada sesi ini</p>
                   <button
                     type="button"
                     onClick={() => simulateDemoUTMParams()}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-1.5 text-[11px] font-semibold text-[#1D4ED8] transition hover:bg-[#DBEAFE]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#1D4ED8]/25 bg-white px-3 py-2 text-xs font-medium text-[#1D4ED8] transition-colors hover:bg-[#F2F6FC]"
                   >
-                    <Sparkles className="h-3 w-3" />
-                    <span>Simulasi UTM Demo</span>
+                    <span>Simulasi UTM demo</span>
                   </button>
                 </div>
               )}
             </div>
 
-            {/* Event Logs */}
+            {/* Event logs */}
             <div>
-              <p className="mb-1.5 font-semibold text-[#1C1917]">
-                Log Event Pixel ({logs.length})
+              <p className="mb-2 font-medium text-[#1C1917]">
+                Log event Pixel <span className="font-mono text-[#78716C]">({logs.length})</span>
               </p>
               {logs.length > 0 ? (
                 <ul className="space-y-2">
                   {logs.map((entry) => (
-                    <li
-                      key={entry.id}
-                      className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-2.5"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono font-bold text-[#2563EB]">
-                          {entry.eventName}
-                        </span>
-                        <span className="text-[10px] text-[#57534E]">{entry.timestamp}</span>
-                      </div>
-                      <div className="mt-1 flex flex-wrap gap-1">
-                        <span className="rounded bg-[#E7E5E4] px-1.5 py-0.5 text-[10px] font-medium text-[#1C1917]">
-                          {entry.isCustom ? 'trackCustom' : 'track'}
-                        </span>
-                        <span
-                          className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
-                            entry.dispatchedToFbq
-                              ? 'bg-[#D1FAE5] text-[#047857]'
-                              : 'bg-[#FEF3C7] text-[#B45309]'
-                          }`}
-                        >
-                          {entry.dispatchedToFbq ? 'fbq sent' : 'log only'}
+                    <li key={entry.id} className="rounded-lg bg-[#F3F0E9] p-3">
+                      <div className="flex items-center justify-between gap-2 font-mono">
+                        <span className="font-medium text-[#1D4ED8]">{entry.eventName}</span>
+                        <span className="text-[11px] tabular-nums text-[#78716C]">
+                          {entry.timestamp}
                         </span>
                       </div>
+                      <p className="mt-1 font-mono text-[11px] text-[#57534E]">
+                        {entry.isCustom ? 'trackCustom' : 'track'} ·{' '}
+                        {entry.dispatchedToFbq ? 'fbq sent' : 'log only'}
+                      </p>
                       {Object.keys(entry.params).length > 0 && (
-                        <pre className="mt-1.5 overflow-x-auto rounded bg-white p-1.5 font-mono text-[10px] text-[#57534E]">
+                        <pre className="mt-2 overflow-x-auto rounded bg-white p-2 font-mono text-[11px] text-[#57534E]">
                           {JSON.stringify(entry.params, null, 2)}
                         </pre>
                       )}
@@ -188,7 +165,7 @@ export function TrackingDebugBadge() {
                   ))}
                 </ul>
               ) : (
-                <p className="text-[#57534E]">Belum ada event yang tercatat.</p>
+                <p className="text-[#78716C]">Belum ada event yang tercatat</p>
               )}
             </div>
           </div>
@@ -198,12 +175,13 @@ export function TrackingDebugBadge() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-[#1C1917]/15 bg-[#1C1917] px-3.5 py-2 text-xs font-semibold text-white shadow-md transition hover:bg-[#292524]"
+        className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-[#1C1917] px-3 py-2 font-mono text-xs font-medium text-[#F8F6F1] shadow-[0_4px_16px_rgba(28,25,23,0.16)] transition-colors hover:bg-[#292524]"
       >
-        <Activity className="h-3.5 w-3.5 text-[#34D399]" />
-        <span>Debug ({logs.length})</span>
+        <Activity className="h-4 w-4 text-[#F8F6F1]/80" strokeWidth={1.5} />
+        <span className="tabular-nums">Debug ({logs.length})</span>
         <ChevronDown
-          className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+          className={`h-4 w-4 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`}
+          strokeWidth={1.5}
         />
       </button>
     </div>

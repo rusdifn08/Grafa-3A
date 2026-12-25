@@ -1,12 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#2563EB" />
-  <path
-    d="M17 22.5C17 20.567 18.567 19 20.5 19H29C30.657 19 32 20.343 32 22V45C32 43.343 30.657 42 29 42H20.5C18.567 42 17 40.433 17 38.5V22.5Z"
-    fill="#FFFFFF"
-  />
-  <path
-    d="M47 22.5C47 20.567 45.433 19 43.5 19H35C33.343 19 32 20.343 32 22V45C32 43.343 33.343 42 35 42H43.5C45.433 42 47 40.433 47 38.5V22.5Z"
-    fill="#DBEAFE"
-  />
-  <circle cx="43" cy="18" r="5" fill="#F59E0B" stroke="#2563EB" stroke-width="2" />
+  <rect width="64" height="64" rx="14" fill="#1C1917" />
+  <rect x="17" y="14" width="30" height="36" rx="4" fill="#F8F6F1" />
+  <line x1="25" y1="14" x2="25" y2="50" stroke="#1D4ED8" stroke-width="2.5" />
+  <line x1="30" y1="24" x2="41" y2="24" stroke="#1C1917" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" />
+  <line x1="30" y1="31" x2="41" y2="31" stroke="#1C1917" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" />
+  <line x1="30" y1="38" x2="37" y2="38" stroke="#1C1917" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" />
 </svg>
